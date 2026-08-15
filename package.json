@@ -3,13 +3,14 @@
   "version": "1.0.0",
   "description": "This is a backup vault for configuration files used across Vijay's development environment. It includes settings for code formatting, linting, and other tools to ensure consistency and efficiency in coding practices.",
   "scripts": {
-    "format": "prettier --config prettier.config.mjs \"**/*.{js,jsx,ts,tsx,css,md,json,html}\" --write",
-    "format:check": "prettier --config prettier.config.mjs \"**/*.{js,jsx,ts,tsx,css,md,json,html}\" --check"
+    "format": "prettier --write --log-level error .",
+    "format:check": "prettier --check --log-level error ."
   },
   "author": "Vijay Hardaha <https://github.com/vijayhardaha>",
   "license": "MIT",
-  "packageManager": "pnpm@10.32.1",
   "devDependencies": {
-    "prettier": "^3.8.1"
+    "@prettier/plugin-xml": "^3.4.2",
+    "@vijayhardaha/dev-config": "^2.3.1",
+    "prettier": "^3.9.6"
   }
 }
