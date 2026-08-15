@@ -3,15 +3,15 @@
 # ======================================================================
 # Purpose: Shared EditorConfig to enforce consistent formatting across
 #          editors
-# Docs: https://editorconfig.org/
+# Docs:    https://editorconfig.org/
 # ======================================================================
 # Usage:
 # 	- Ensure your editor supports EditorConfig (most IDEs support it
 #     by default)
 # 	- Rules are applied top-to-bottom; more specific file globs override
-#     earlier rules
+# 	  earlier rules
 # 	- Update this file to change team-wide defaults; prefer small,
-#     focused sections
+# 	  focused sections
 # ======================================================================
 
 # Stop searching for other .editorconfig files in parent directories
@@ -55,6 +55,11 @@ indent_size = 2
 # ---- Scripting languages ----
 # Standard: 2 spaces for JS/TS and related files
 [*.{js,ts,mjs,cjs,jsx,tsx}]
+indent_size = 2
+
+# ---- Shell scripts ----
+# Standard: 2 spaces for Bash scripts
+[*.{sh,bash}]
 indent_size = 2
 
 # ---- Data & documentation ----
