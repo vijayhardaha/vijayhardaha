@@ -3,77 +3,43 @@
 # =======================================================================
 # Purpose: Tell Prettier which files to skip to avoid formatting
 #          generated or binary files (keeps diffs small and fast).
-# Docs: https://prettier.io/docs/ignore
+# Docs:    https://prettier.io/docs/ignore
 # =======================================================================
-
-# ----------------------------------------------------------------------
-# Project & Build Artifacts
-# ----------------------------------------------------------------------
-# We never want to format external dependencies or compiled code
-.next/
-.idea/
-.husky/
-node_modules/
-build/
-dist/
-out/
 
 # ----------------------------------------------------------------------
 # Package Manager Lockfiles
 # ----------------------------------------------------------------------
 # Formatting these can cause massive, merge-breaking diffs.
-# Also covers Yarn and PNPM
+bun.lock
+composer.lock
 package-lock.json
-yarn.lock
 pnpm-lock.yaml
+yarn.lock
 
 # ----------------------------------------------------------------------
-# Static Assets & Public Data
+# Common Auto-Generated YAML
 # ----------------------------------------------------------------------
-# Binary files (images, fonts) cannot be formatted.
-# Using trailing slash '/' ensures we only ignore directories
-# named 'public'
-public/
-vendor/
+# These are typically generated or CI-related - not meant to be formatted.
+._circleci/
+.gitlab/
+.gitlab-ci.yml
+azure-pipelines.yml
+bitbucket-pipelines.yml
+docker-compose.yaml
+docker-compose.yml
+*.kubeconfig
+
+# ----------------------------------------------------------------------
+# Public & Static Assets
+# ----------------------------------------------------------------------
+# Committed CSS assets, vendor stylesheets, theme CSS (WordPress).
 assets/
+public/
 static/
-
-# ----------------------------------------------------------------------
-# System & Version Control
-# ----------------------------------------------------------------------
-.git/
-.hg/
-.svn/
-
-# ----------------------------------------------------------------------
-# Markdown & Docs (Optional)
-# ----------------------------------------------------------------------
-# Prettier wraps markdown aggressively. You might want to disable this
-# if you prefer manual line breaks in documentation.
-# README.md
-# CHANGELOG.md
 
 # ----------------------------------------------------------------------
 # Minified & Generated Files
 # ----------------------------------------------------------------------
-# Never format minified code; it breaks the "minified" purpose
-*.min.js
 *.min.css
+*.min.js
 *.min.map
-
-# ----------------------------------------------------------------------
-# Environment & Config
-# ----------------------------------------------------------------------
-# .env files often rely on specific spacing or comments that vary by
-# parser. .editorconfig defines the rules, prettier shouldn't fight it.
-.env
-.env.*
-.editorconfig
-
-# ----------------------------------------------------------------------
-# Logs & Cache
-# ----------------------------------------------------------------------
-# Logs are generated text files, no need to format
-*.log
-npm-debug.log*
-.cache
