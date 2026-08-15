@@ -82,7 +82,7 @@ bun run format:check    # Check formatting without writing
 
 When adding or editing configs, follow the writing standards in `AGENTS.md`
 (every option commented, header with `Purpose:` and `Docs:`, preserved tab
-indentation) and run `pnpm format` before committing.
+indentation) and run `bun run format` before committing.
 
 ---
 

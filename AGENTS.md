@@ -49,8 +49,8 @@ This repository is a **backup vault** for configuration files used across Vijay'
 ### Root Level Only
 
 ```bash
-pnpm format              # Format all files with Prettier
-pnpm format:check        # Check formatting without fixing
+bun run format           # Format all files with Prettier
+bun run format:check     # Check formatting without fixing
 ```
 
 ---
