@@ -1,6 +1,6 @@
 # AGENTS.md - Agentic Coding Guidelines
 
-This repository is a **backup vault** for configuration files used across Vijay's development environment. It stores configs for various tools (IDEs, shells, desktop environments) and project templates (NextJS, Parcel, etc.) for quick deployment to new projects.
+This repository is a **backup vault** for configuration files used across Vijay's development environment. It stores curated root-level configs for code editors, linters, and formatters (IDEs, shells, desktop environments) for quick deployment to new projects.
 
 ---
 
@@ -9,14 +9,19 @@ This repository is a **backup vault** for configuration files used across Vijay'
 ### Directory Structure
 
 ```
-/configs/           # Main config backup directory
-  /NextJS/          # Next.js project template configs
-  /Parcel/          # Parcel bundler configs (future)
-  /<tool-name>/     # Other tool configs (future)
-/.github/           # GitHub-specific configs (copilot instructions)
-/.gitignore         # Root ignore rules
-/AGENTS.md          # This file - agent instructions
-/PROJECT-README.md  # Project documentation
+/                      # Root holds the backup config files directly
+├── .editorconfig      # Editor standards (tabs, line endings, encoding)
+├── .gitignore         # Root ignore rules
+├── .prettierignore    # Prettier skip rules
+├── prettier.config.mjs# Prettier config for this vault
+├── .vscode/           # Root VS Code workspace settings
+│   └── settings.json  # Format-on-save, linting, extensions automation
+├── package.json       # Root package.json (formatting only)
+├── bun.lock           # Lockfile for the root toolchain
+├── AGENTS.md          # This file - agent instructions
+├── PROJECT-README.md  # Project documentation
+├── README.md          # GitHub profile README (magic file)
+└── banner.png         # GitHub profile banner image
 ```
 
 ### Purpose
@@ -24,6 +29,18 @@ This repository is a **backup vault** for configuration files used across Vijay'
 - **Backup & Restore**: Copy/download configs to new projects for consistency
 - **Not Runnable**: These are backup files, not a runnable application
 - **Documentation-Rich**: Every config option is documented with comments
+- **Portable**: Each config file is self-contained and safe to copy into a
+  fresh project
+
+### Key Assumptions
+
+- The repository holds backup config files, not a single runnable app.
+- Do not assume a `package.json` at the repo root — check first before running
+  scripts. The root only manages Prettier formatting.
+- The root-level config files (`.editorconfig`, `.gitignore`,
+  `.prettierignore`, `prettier.config.mjs`, `.vscode/`) are manually controlled
+  backups — do not auto-format or auto-fix them unless explicitly asked.
+- When adding new configuration files, keep them self-contained.
 
 ---
 
@@ -40,7 +57,7 @@ pnpm format:check        # Check formatting without fixing
 
 ## 🎨 Config File Writing Standards
 
-When adding new config files to `configs/`, follow these patterns:
+When adding new config files to the root, follow these patterns:
 
 ### Header Pattern (REQUIRED)
 
